@@ -15,7 +15,8 @@ flowchart TD
     K --> L["Hybrid Retrieval"]
     I --> L
     L --> M["Top Relevant Chunks"]
-    M --> N["Prompt Construction with Source Context"]
+    M --> S["Adjacent Chunk Context Expansion (Same Page)"]
+    S --> N["Prompt Construction with Source Context"]
     N --> O["Google Gemini LLM"]
     O --> P["Grounded Answer"]
     P --> Q["Source Document and Page References"]
