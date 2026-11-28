@@ -103,6 +103,78 @@ class RAGPipeline:
         )
 
     @staticmethod
+    def expand_adjacent_chunks(retrieved, all_chunks):
+        """
+        Add immediately adjacent chunks from the same PDF page.
+
+        This helps recover information split across chunk boundaries.
+        Chunks from other documents or pages are never added.
+        """
+
+        chunk_lookup = {}
+
+        for index, chunk in enumerate(all_chunks):
+            metadata = chunk["metadata"]
+
+            key = (
+                metadata["source"],
+                metadata["page"],
+                chunk["text"]
+            )
+
+            chunk_lookup.setdefault(key, []).append(index)
+
+        expanded = {}
+
+        for item in retrieved:
+            metadata = item["metadata"]
+
+            key = (
+                metadata["source"],
+                metadata["page"],
+                item["text"]
+            )
+
+            matching_indices = chunk_lookup.get(key, [])
+
+            if not matching_indices:
+                continue
+
+            index = matching_indices[0]
+
+            expanded[index] = item
+
+            for neighbor_index in (index - 1, index + 1):
+
+                if not 0 <= neighbor_index < len(all_chunks):
+                    continue
+
+                neighbor = all_chunks[neighbor_index]
+                neighbor_metadata = neighbor["metadata"]
+
+                same_page = (
+                    neighbor_metadata["source"] == metadata["source"]
+                    and neighbor_metadata["page"] == metadata["page"]
+                )
+
+                if not same_page:
+                    continue
+
+                if neighbor_index not in expanded:
+                    expanded[neighbor_index] = {
+                        "text": neighbor["text"],
+                        "metadata": neighbor_metadata.copy(),
+                        "score": item["score"],
+                        "semantic_score": 0.0,
+                        "lexical_score": 0.0
+                    }
+
+        return [
+            expanded[index]
+            for index in sorted(expanded)
+        ]
+
+    @staticmethod
     def extract_cited_sources(answer, retrieved):
         """
         Return only retrieved document-page pairs explicitly
@@ -160,7 +232,15 @@ class RAGPipeline:
                 "sources": []
             }
 
+        # Expand retrieved context with adjacent chunks
+        # from the same source document and page.
+        retrieved = self.expand_adjacent_chunks(
+            retrieved,
+            self.chunks
+        )
+
         prompt_text = build_prompt(question, retrieved)
+
         answer = self.generate_answer(prompt_text)
 
         sources = self.extract_cited_sources(
