@@ -184,15 +184,15 @@ Generated files and backup contents may vary during development. The `.env` file
 
 ```bash
 
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
+git clone https://github.com/skvasimakram3737/Domain-Specific-RAG-Chatbot.git
 
-cd domain\_rag\_chatbot
+cd Domain-Specific-RAG-Chatbot
 
 ```
 
 
 
-Replace `YOUR\_GITHUB\_REPOSITORY\_URL` with the actual GitHub repository URL.
+The repository is cloned from the official GitHub URL shown above.
 
 
 
@@ -306,7 +306,7 @@ If the requested information cannot be found, the chatbot returns:
 
 
 
-A testing sheet containing 15 question-answer test cases is maintained in `test\_questions.csv`.
+A testing sheet containing 16 question-answer test cases is maintained in `test\_questions.csv`.
 
 
 
@@ -318,11 +318,11 @@ Current recorded results:
 
 |---|---:|
 
-| Passed | 14 |
+| Passed | 15 |
 
 | Partially Passed | 1 |
 
-| Total | 15 |
+| Total | 16 |
 
 
 
