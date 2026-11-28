@@ -1,0 +1,25 @@
+
+flowchart TD
+    A["User"] --> B["Streamlit User Interface"]
+
+    B --> C["Upload PDF Documents"]
+    C --> D["PDF Type and Size Validation"]
+    D --> E["PDF Text Extraction using pypdf"]
+    E --> F["Page Metadata: Source and Page Number"]
+    F --> G["Text Chunking with Overlap"]
+    G --> H["Sentence Transformer Embeddings"]
+    H --> I["FAISS Vector Store"]
+
+    B --> J["User Question"]
+    J --> K["Question Embedding"]
+    K --> L["Hybrid Retrieval"]
+    I --> L
+    L --> M["Top Relevant Chunks"]
+    M --> N["Prompt Construction with Source Context"]
+    N --> O["Google Gemini LLM"]
+    O --> P["Grounded Answer"]
+    P --> Q["Source Document and Page References"]
+    Q --> B
+
+    O --> R["Fallback if Information Is Missing"]
+    R --> B

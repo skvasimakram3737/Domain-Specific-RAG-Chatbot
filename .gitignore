@@ -1,0 +1,26 @@
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated vector database
+vector_store/saved_index/
+
+# Development backups
+backup/
+
+# Temporary diagnostic scripts
+find_exam_duration.py
+inspect_chunks.py
+inspect_exam_rules.py
+retrieval_diagnostic.py
